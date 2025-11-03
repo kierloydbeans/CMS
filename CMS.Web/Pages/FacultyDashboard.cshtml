@@ -1,0 +1,95 @@
+﻿@page "/FacultyDashboard"
+@model FacultyDashboardModel
+@{
+    ViewData["Title"] = "Approver Dashboard";
+    Layout = "_Layout";
+
+}
+
+<div class="dashboard-layout">
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                Welcome, @Model.FacultyFullName!
+            </div>
+
+            <nav class="sidebar-nav">
+                <a asp-page="/FacultyDashboard" class="sidebar-button active">Review Applications</a>
+            </nav>
+        </div>
+
+        <div class="logout-container">
+            <form method="post" asp-page-handler="Logout">
+                <button type="submit" class="logout-btn">LOG OUT</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content flex-grow-1 p-5">
+        <h1 class="form-title">Applications for Review (@User.FindFirstValue("Department"))</h1>
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-success mt-3" role="alert">
+                @TempData["InfoMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @if (!Model.Applications.Any())
+        {
+            <p class="text-muted mt-4">There are no pending or active clearance applications for your department at this time.</p>
+        }
+        else
+        {
+            <div class="applications-list">
+                <div class="application-header-row">
+                    <div style="width: 15%">APP ID</div>
+                    <div style="width: 25%">STUDENT NAME</div>
+                    <div style="width: 25%">DATE SUBMITTED</div>
+                    <div style="width: 15%">STATUS</div>
+                    <div style="width: 20%">ACTIONS</div>
+                </div>
+                
+                @foreach (var app in Model.Applications)
+                {
+                    <div class="application-row">
+                        <div style="width: 15%">#@app.ApplicationId</div>
+                        <div style="width: 25%">@app.StudentFullName</div>
+                        <div style="width: 25%">@app.DateSubmitted.ToShortDateString()</div>
+                        <div style="width: 15%">
+                            <span class="status-tag @(app.Status == "Approved" ? "status-approved" : app.Status == "Rejected" ? "status-rejected" : "status-pending")">
+                                @app.Status
+                            </span>
+                        </div>
+                        <div style="width: 20%">
+                            <form method="post" class="d-flex gap-2">
+                                <input type="hidden" name="applicationId" value="@app.ApplicationId" />
+                                
+                                <button type="submit" 
+                                        asp-page-handler="Approve" 
+                                        class="btn btn-sm btn-success" 
+                                        disabled="@(app.Status == "Approved")">   
+                                    Approve
+                                </button>
+
+                                <button type="submit" 
+                                        asp-page-handler="Reject" 
+                                        class="btn btn-sm btn-danger"
+                                        disabled="@(app.Status == "Rejected")">  
+                                    Reject
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

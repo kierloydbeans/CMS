@@ -1,0 +1,571 @@
+/* ========================================================= */
+/* 0. CSS VARIABLES & GLOBAL FIXES (New Section) */
+/* ========================================================= */
+:root {
+    /* Primary Colors */
+    --color-green-dark: #2E7D32; /* Navbar, Hover */
+    --color-green-med: #4CAF50; /* Sidebar */
+    --color-green-light: #689F38; /* Action Buttons, Form Button Hover */
+    --color-green-lighter: #8BC34A; /* Action Button Hover, Form Panel */
+    --color-green-underline: #C5E1A5; /* Nav Hover Underline, Footer Link */
+    /* Themed Colors (Used for Login Screens) */
+    --color-orange-med: #FB8C00; /* Faculty Panel */
+    --color-orange-dark: #F57C00; /* Faculty Button */
+    --color-orange-darker: #E65100; /* Faculty Button Hover */
+
+    --color-red-med: #F44336; /* Admin Panel */
+    --color-red-dark: #D32F2F; /* Admin Button */
+    --color-red-darker: #C62828; /* Admin Button Hover, Logout Hover */
+    /* Neutral Colors */
+    --color-off-white: #FAF9F6;
+    --color-input-bg: #E0E0E0;
+    --color-red-error: #DC3545;
+    --color-red-logout: #E53935;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================================= */
+/* 1. LAYOUT & BACKGROUND STYLES */
+/* ========================================================= */
+.homepage-layout {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../img/ucc-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* ========================================================= */
+/* 2. NAVBAR STYLES */
+/* ========================================================= */
+.custom-navbar {
+    background-color: var(--color-green-dark) !important;
+    border: none;
+    padding: 10px 0;
+}
+
+    .custom-navbar .system-title,
+    .custom-navbar .nav-text-white {
+        color: white !important;
+    }
+
+    .custom-navbar .system-title {
+        font-weight: bold;
+        font-size: 1.25rem;
+    }
+
+    .custom-navbar .navbar-logo {
+        height: 30px;
+        width: auto;
+    }
+
+    .custom-navbar .nav-text-white {
+        font-weight: 500;
+        margin: 0 10px;
+        padding: 5px 0;
+        border-bottom: 3px solid transparent;
+        transition: border-bottom 0.3s ease-in-out;
+    }
+
+        .custom-navbar .nav-text-white:hover,
+        .custom-navbar .nav-text-white.active {
+            border-bottom: 3px solid var(--color-green-underline);
+            background-color: transparent;
+        }
+
+    .custom-navbar .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .custom-navbar .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+/* ========================================================= */
+/* 3. FOOTER STYLES */
+/* ========================================================= */
+.custom-footer {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white !important;
+    width: 100%;
+    z-index: 1030;
+    flex-shrink: 0;
+}
+
+    .custom-footer a {
+        color: var(--color-green-underline) !important;
+    }
+
+/* ========================================================= */
+/* 4. INDEX PAGE STYLES (Content & Buttons) */
+/* ========================================================= */
+.main-content { /* Used on Homepage and Dashboard */
+    flex-grow: 1;
+    padding: 40px;
+}
+
+/* Homepage-specific centering */
+.homepage-layout .main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 126px);
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    margin-top: -100px;
+}
+
+.main-logo {
+    width: 300px;
+    height: auto;
+    margin: 0 40px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.action-button {
+    background-color: var(--color-green-light);
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    width: 200px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+    .action-button:hover {
+        background-color: var(--color-green-lighter);
+        color: white;
+    }
+
+/* ========================================================= */
+/* 5. LOGIN PAGE STYLES (Common) */
+/* ========================================================= */
+
+.login-page-content {
+    background-color: var(--color-off-white);
+    min-height: calc(100vh - 106px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+}
+
+.login-container {
+    display: flex;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.login-logo-panel {
+    background-color: transparent;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    text-align: center;
+}
+
+.login-uni-logo {
+    max-width: 280px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Common Form/Button styles */
+.login-form-panel, .faculty-form-panel, .admin-form-panel {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+}
+
+.form-header {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.login-input {
+    width: 100%;
+    background-color: var(--color-input-bg);
+    border: none;
+    padding: 15px 10px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.login-btn, .faculty-login-btn, .admin-login-btn {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 12px 0;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+    border-radius: 4px;
+}
+
+/* ========================================================= */
+/* 6. LOGIN PAGE THEMES (Colors) */
+/* ========================================================= */
+
+/* --- Student (Green) --- */
+.login-form-panel {
+    background-color: var(--color-green-lighter);
+}
+
+.login-btn {
+    background-color: #43A047; /* Specific Darker Green for the button */
+}
+
+    .login-btn:hover {
+        background-color: var(--color-green-dark);
+    }
+
+/* --- Faculty (Orange) --- */
+.faculty-form-panel {
+    background-color: var(--color-orange-med);
+}
+
+.faculty-login-btn {
+    background-color: var(--color-orange-dark);
+}
+
+    .faculty-login-btn:hover {
+        background-color: var(--color-orange-darker);
+    }
+
+/* --- Admin (Red) --- */
+.admin-form-panel {
+    background-color: var(--color-red-med);
+}
+
+.admin-login-btn {
+    background-color: var(--color-red-dark);
+}
+
+    .admin-login-btn:hover {
+        background-color: var(--color-red-darker);
+    }
+
+/* ========================================================= */
+/* 7. DASHBOARD & CLEARANCE FORM STYLES */
+/* ========================================================= */
+.dashboard-layout {
+    display: flex;
+    min-height: calc(100vh - 50px); /* Assuming 50px is the header/nav height */
+}
+
+    /* Content background */
+    .dashboard-layout .main-content {
+        background-color: var(--color-off-white);
+    }
+
+/* --- Sidebar (Navigation) --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--color-green-med);
+    color: white;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 0 25px 30px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.sidebar-nav button {
+    display: block;
+    width: 100%;
+    padding: 18px 25px;
+    text-align: left;
+    background-color: #388E3C; /* Specific Darker Green */
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 1px;
+    font-weight: 600;
+}
+
+    .sidebar-nav button:hover {
+        background-color: var(--color-green-med);
+    }
+
+.logout-container {
+    padding: 20px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background-color: var(--color-red-logout);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .logout-btn:hover {
+        background-color: var(--color-red-darker);
+    }
+
+/* --- Form --- */
+.form-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-green-med);
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 40px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-top: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .form-control:focus {
+        border-color: var(--color-green-med);
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+        outline: none;
+    }
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    grid-column: 1 / -1;
+    margin-top: 30px;
+    padding: 15px 0;
+    background-color: #388E3C; /* Specific Darker Green */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .submit-btn:hover {
+        background-color: var(--color-green-dark);
+    }
+
+/* --- Validation --- */
+.text-danger {
+    color: var(--color-red-error);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.alert-success {
+    margin-bottom: 20px;
+}
+
+/* ========================================================= */
+/* 8. RESPONSIVE ADJUSTMENTS */
+/* ========================================================= */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+/*sidebar*/
+
+.sidebar-nav a.sidebar-button {
+    display: block;
+    width: 100%;
+    padding: 18px 25px;
+    text-align: left;
+    background-color: #388E3C; /* Slightly darker green */
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 1px;
+    font-weight: 600;
+    text-decoration: none; /* remove underline from a tag */
+}
+
+    .sidebar-nav a.sidebar-button:hover,
+    .sidebar-nav a.sidebar-button.active {
+        background-color: #4CAF50; /* Match sidebar color on hover/active */
+        color: #C5E1A5; /* Lighter color on hover */
+    }
+    /* If you want the active tab to look distinct, you might need a different color */
+    .sidebar-nav a.sidebar-button.active {
+        background-color: white; /* White background for active tab */
+        color: #1e7c37 !important; /* Dark green text for active tab */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+/* New styles for the Status Table */
+.status-table {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin-top: 20px;
+}
+
+.status-header-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    background-color: #f5f5f5;
+    padding: 12px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.status-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+    transition: background-color 0.1s;
+}
+
+    .status-row:last-child {
+        border-bottom: none;
+    }
+
+    .status-row:hover {
+        background-color: #f9f9f9;
+    }
+
+.status-overall-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    padding: 15px 20px;
+    background-color: #e8f6ed; /* Light green background */
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+/* Status Tag Colors (Matching Tailwind logic with custom classes) */
+.status-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 9999px; /* full rounded */
+}
+
+.status-pending { /* Yellow */
+    background-color: #fffbe6;
+    color: #9a6700;
+}
+
+.status-approved { /* Green */
+    background-color: #e6ffed;
+    color: #1e7c37;
+}
+
+.status-rejected { /* Red */
+    background-color: #ffeaea;
+    color: #9c0000;
+}

@@ -1,0 +1,32 @@
+﻿@page
+@using CMS.Web.Controllers
+@model IndexModel
+@{
+   
+    ViewData["Title"] = "Clearance Management System Home";
+    Layout = "_Layout";
+}
+
+<div class="main-content">
+
+    <div class="logo-container">
+        <img src="~/img/logo-bagong-pilipinas.png" alt="Bagong Pilipinas" class="main-logo logo-left" />
+
+        <img src="~/img/logo-csd.png" alt="Computer Studies Department" class="main-logo logo-right" />
+    </div>
+
+    <div class="button-container">
+
+        <a asp-page="/StudentLogin" class="btn action-button">
+            STUDENT
+        </a>
+
+        <a asp-page="/AdminLogin" class="btn action-button">
+            ADMIN
+        </a>
+
+        <a asp-page="/FacultyLogin" class="btn action-button">
+            APPROVER
+        </a>
+    </div>
+</div>

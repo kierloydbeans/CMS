@@ -1,0 +1,36 @@
+﻿@page "/Admin/AdminLogin" 
+@using CMS.Web.Controllers
+@model CMS.Web.Controllers.AdminLoginModel
+@{
+    ViewData["Title"] = "Admin Login";
+    Layout = "_Layout";
+}
+
+<div class="login-page-content">
+
+    <div class="login-container">
+
+        <div class="login-logo-panel">
+            <img src="~/img/logo.png" alt="University Logo" class="login-uni-logo" />
+            <h2 class="login-title">ADMIN ACCESS</h2>
+        </div>
+
+        <div class="admin-form-panel">
+            <h1 class="form-header">ADMIN</h1>
+
+            <form method="post">
+
+                
+                <input asp-for="Command.Username" type="text" placeholder="ACCOUNT" class="login-input" required />
+                <input asp-for="Command.Password" type="password" placeholder="PASSWORD" class="login-input" required />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <button type="submit" class="btn admin-login-btn">
+                    LOG IN
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,99 @@
+﻿@page "/StudentDashboard"
+@using CMS.Web.Controllers
+@model CMS.Web.Controllers.StudentDashboardModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-layout">
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                Welcome, @Model.StudentFullName!
+            </div>
+
+            <nav class="sidebar-nav">
+                <a asp-page="/StudentDashboard" class="sidebar-button active">Requirements</a>
+                <a asp-page="/StudentApplication" class="sidebar-button">Application Form</a>
+            </nav>
+        </div>
+
+        <div class="logout-container">
+            <form method="post" asp-page-handler="Logout">
+                <button type="submit" class="logout-btn">LOG OUT</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content flex-grow-1 p-5">
+        <h1 class="form-title">Current Clearance Status</h1>
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info mt-3" role="alert">
+                @TempData["InfoMessage"]
+            </div>
+        }
+
+        @if (Model.StudentApplication == null)
+        {
+            <p class="text-muted mt-4">No clearance status available. Please submit your application first via the "Application Form" tab.</p>
+        }
+        else
+        {
+            <div class="status-table">
+                <div class="status-header-row">
+                    <div>DEPARTMENT</div>
+                    <div>STATUS</div>
+                </div>
+
+                <div class="status-row">
+                    <div>Library</div>
+                    <div>
+                        <span class="status-tag @(Model.StudentApplication.LibraryStatus == "Approved" ? "status-approved" : Model.StudentApplication.LibraryStatus == "Rejected" ? "status-rejected" : "status-pending")">
+                            @Model.StudentApplication.LibraryStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <div>Accounting</div>
+                    <div>
+                        <span class="status-tag @(Model.StudentApplication.AccountingStatus == "Approved" ? "status-approved" : Model.StudentApplication.AccountingStatus == "Rejected" ? "status-rejected" : "status-pending")">
+                            @Model.StudentApplication.AccountingStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <div>Laboratory</div>
+                    <div>
+                        <span class="status-tag @(Model.StudentApplication.LaboratoryStatus == "Approved" ? "status-approved" : Model.StudentApplication.LaboratoryStatus == "Rejected" ? "status-rejected" : "status-pending")">
+                            @Model.StudentApplication.LaboratoryStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <div>Registrar</div>
+                    <div>
+                        <span class="status-tag @(Model.StudentApplication.RegistrarStatus == "Approved" ? "status-approved" : Model.StudentApplication.RegistrarStatus == "Rejected" ? "status-rejected" : "status-pending")">
+                            @Model.StudentApplication.RegistrarStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="status-overall-footer">
+                    <div>OVERALL CLEARANCE STATUS</div>
+                    <div>
+                        <span class="status-tag @(Model.StudentApplication.OverallClearanceStatus == "Approved" ? "status-approved" : Model.StudentApplication.OverallClearanceStatus == "Rejected" ? "status-rejected" : "status-pending")">
+                            @Model.StudentApplication.OverallClearanceStatus
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

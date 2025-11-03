@@ -1,0 +1,137 @@
+﻿@page "/AdminDashboard"
+@model AdminDashboardModel
+@using CMS.Application.DTOs.Authentication.Login 
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-layout">
+
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-header">
+                Welcome, @Model.AdminFullName!
+            </div>
+            <nav class="sidebar-nav">
+                <a asp-page="/AdminDashboard" class="sidebar-button active">Manage Accounts</a>
+             
+            </nav>
+        </div>
+
+        <div class="logout-container">
+            <form method="post" asp-page-handler="Logout">
+                <button type="submit" class="logout-btn">LOG OUT</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content flex-grow-1 p-5">
+        <h1 class="form-title">Administrator Panel</h1>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success mt-3" role="alert">@TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info mt-3" role="alert">@TempData["InfoMessage"]</div>
+        }
+
+        <hr />
+
+        <h2>Add New Account</h2>
+        <form method="post" asp-page-handler="AddAccount">
+            <div class="row g-3 mb-4">
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.Username" class="form-label">Username (ID)</label>
+                    <input asp-for="NewAccount.Username" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.Password" class="form-label">Password</label>
+                    <input asp-for="NewAccount.Password" type="password" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.FirstName" class="form-label">First Name</label>
+                    <input asp-for="NewAccount.FirstName" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.LastName" class="form-label">Last Name</label>
+                    <input asp-for="NewAccount.LastName" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.Role" class="form-label">Role</label>
+                    <select asp-for="NewAccount.Role" class="form-select">
+                        <option value="">-- Select Role --</option>
+                        <option value="Student">Student</option>
+                        <option value="Faculty">Faculty</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="NewAccount.Department" class="form-label">Department (if Faculty)</label>
+                    <input asp-for="NewAccount.Department" class="form-control" placeholder="e.g., Library" />
+                </div>
+            </div>
+            <div class="row g-3 mb-5">
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </div>
+            </div>
+            <div asp-validation-summary="All" class="text-danger"></div>
+        </form>
+
+        <hr />
+
+        <h2>All Accounts (@Model.Accounts.Count)</h2>
+
+        @if (!Model.Accounts.Any())
+        {
+            <p class="text-muted mt-4">No accounts found in the system.</p>
+        }
+        else
+        {
+            <table class="table table-striped mt-4">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var account in Model.Accounts)
+                    {
+                        <tr>
+                            <td>@account.Id</td>
+                            <td>@account.Username</td>
+                            <td>@account.FullName</td>
+                            <td>@account.Role</td>
+                            <td>
+                                <span class="badge @(account.IsActive ? "bg-success" : "bg-danger")">
+                                    @(account.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <form method="post" asp-page-handler="UpdateStatus" class="d-inline">
+                                    <input type="hidden" name="userId" value="@account.Id" />
+                                    <input type="hidden" name="newStatus" value="@(!account.IsActive)" />
+
+                                    <button type="submit" class="btn btn-sm @(account.IsActive ? "btn-warning" : "btn-success")">
+                                        @(account.IsActive ? "Deactivate" : "Activate")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

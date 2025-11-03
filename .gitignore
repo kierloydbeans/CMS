@@ -1,0 +1,17 @@
+# Visual Studio temporary files
+.vs/
+
+# Binaries and Object files
+[Dd]ebug/
+[Rr]elease/
+*.exe
+*.dll
+*.pdb
+*.obj
+
+# Rider/JetBrains IDE files
+.idea/
+
+# Package folders
+**/bin/
+**/obj/

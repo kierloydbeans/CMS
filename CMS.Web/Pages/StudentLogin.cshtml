@@ -1,0 +1,44 @@
+﻿@page
+@using CMS.Web.Controllers
+@model CMS.Web.Controllers.StudentLoginModel
+@{
+    ViewData["Title"] = "Student Login";
+    Layout = "_Layout";
+}
+
+<div class="login-page-content">
+
+    <div class="login-container">
+
+        <div class="login-logo-panel">
+            <img src="~/img/logo.png" alt="University Logo" class="login-uni-logo" />
+            <h2 class="login-title">STUDENT'S ACCESS</h2>
+        </div>
+
+        <div class="login-form-panel">
+            <h1 class="form-header">STUDENT</h1>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <form method="post">
+
+                <input type="text"
+                       id="account"
+                       name="Command.Username" placeholder="ACCOUNT"
+                       class="login-input"
+                       required />
+
+                <input type="password"
+                       id="password"
+                       name="Command.Password" placeholder="PASSWORD"
+                       class="login-input"
+                       required />
+
+                <button type="submit" class="btn login-btn">
+                    LOG IN
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
